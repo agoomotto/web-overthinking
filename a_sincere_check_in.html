@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Singkat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .hidden-step {
+            display: none !important;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-card {
+            transition: all 0.2s ease-in-out;
+        }
+        .option-card.selected {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <main class="w-full max-w-md bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100">
+        <div class="p-6 sm:p-8">
+            
+            <!-- Step 1: Introduction -->
+            <div id="step-1" class="fade-in">
+                <h1 class="text-2xl font-semibold text-slate-800 mb-4">Hai...</h1>
+                <p class="text-slate-600 mb-4 leading-relaxed">
+                    Aku tau ngirim hal kaya gini mungkin agak aneh, tapi aku nggak mau jadi awkward kalau nanya langsung lewat chat.
+                </p>
+                <p class="text-slate-600 mb-4 leading-relaxed">
+                    Aku masih inget sama obrolan kita kalau kita harus ketemu dulu sebelum ngomongin soal hubungan yang lebih serius. Tapi jujur aja muth, akhir-akhir ini aku ngerasa kamu agak menjauh.
+                </p>
+                <p class="text-slate-600 mb-4 leading-relaxed">
+                    Aku paham kamu mungkin lagi capek banget sama kerjaan, tapi pikiranku ke mana-mana. Aku bingung apa kamu ngejauh karena capek, atau karena perasaanmu udah berubah, atau mungkin kamu udah ketemu orang lain yang lebih baik.
+                </p>
+                <p class="text-slate-600 mb-6 leading-relaxed">
+                    Kalau memang ada yang berubah, itu gapapa. Aku cuma nggak mau terus-terusan overthinking. Aku bikin ini supaya kamu bisa ngasih jawaban yang jujur tanpa beban atau harus ngobrol panjang lebar.
+                </p>
+                <button id="btn-next" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-medium py-3 px-6 rounded-xl transition-all duration-200">
+                    Lanjut
+                </button>
+            </div>
+
+            <!-- Step 2: The Questionnaire -->
+            <div id="step-2" class="hidden-step fade-in">
+                <button id="btn-back" class="text-sm text-slate-500 hover:text-slate-800 mb-6 flex items-center transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                    Kembali
+                </button>
+
+                <h2 class="text-xl font-semibold text-slate-800 mb-4">Sebenarnya gimana perasaanmu?</h2>
+                
+                <div class="space-y-3">
+                    <!-- Option A -->
+                    <label class="option-card block border border-slate-200 rounded-xl p-4 cursor-pointer hover:border-slate-300">
+                        <div class="flex items-center">
+                            <input type="radio" name="feeling" value="busy" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-3 text-slate-700">Aku cuma lagi capek banget dan sibuk sama kerjaan.</span>
+                        </div>
+                    </label>
+
+                    <!-- Option B -->
+                    <label class="option-card block border border-slate-200 rounded-xl p-4 cursor-pointer hover:border-slate-300">
+                        <div class="flex items-center">
+                            <input type="radio" name="feeling" value="friends" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-3 text-slate-700">Kayaknya aku cuma anggap kita sebatas teman.</span>
+                        </div>
+                    </label>
+
+                    <!-- Option C -->
+                    <label class="option-card block border border-slate-200 rounded-xl p-4 cursor-pointer hover:border-slate-300">
+                        <div class="flex items-center">
+                            <input type="radio" name="feeling" value="someone_else" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-3 text-slate-700">Situasiku udah beda / Aku udah ketemu orang lain.</span>
+                        </div>
+                    </label>
+
+                    <!-- Option D -->
+                    <label class="option-card block border border-slate-200 rounded-xl p-4 cursor-pointer hover:border-slate-300">
+                        <div class="flex items-center">
+                            <input type="radio" name="feeling" value="space" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-3 text-slate-700">Aku cuma lagi butuh waktu sendiri aja sekarang.</span>
+                        </div>
+                    </label>
+
+                    <!-- Option E (Custom) -->
+                    <label class="option-card block border border-slate-200 rounded-xl p-4 cursor-pointer hover:border-slate-300">
+                        <div class="flex items-start">
+                            <input type="radio" name="feeling" value="custom" id="radio-custom" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500 mt-1">
+                            <div class="ml-3 w-full">
+                                <span class="text-slate-700 block mb-2">Ada hal lain...</span>
+                                <textarea id="custom-text" class="hidden-step w-full p-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none resize-none text-sm" rows="3" placeholder="Ketik di sini..."></textarea>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+
+                <button id="btn-send" disabled class="mt-6 w-full bg-slate-300 text-slate-500 cursor-not-allowed font-medium py-3 px-6 rounded-xl transition-all duration-200">
+                    Kirim Jawaban
+                </button>
+            </div>
+
+            <!-- Step 3: Thank you -->
+            <div id="step-3" class="hidden-step fade-in text-center py-8">
+                <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-semibold mb-2 text-slate-800">Makasih ya udah mau jawab.</h2>
+                <p class="text-slate-600">
+                    Aku sangat ngehargain kamu udah luangin waktu buat ngasih tau aku. Apapun yang terjadi, semoga semuanya lancar buatmu.
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Configure Firebase
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'my-vercel-check-in-app';
+        let firebaseConfig;
+        
+        if (typeof __firebase_config !== 'undefined') {
+            firebaseConfig = JSON.parse(__firebase_config);
+        } else {
+            firebaseConfig = {
+                apiKey: "AIzaSyA2CnsvoS7jjO2NjyIP7TTa3EVuU3REhuo",
+                authDomain: "randon-website.firebaseapp.com",
+                projectId: "randon-website",
+                storageBucket: "randon-website.firebasestorage.app",
+                messagingSenderId: "122115019116",
+                appId: "1:122115019116:web:119b60e2081e6462de6349",
+                measurementId: "G-QCH6N6FE4V"
+            };
+        }
+
+        // Initialize Firebase safely
+        let app, db, auth;
+        try {
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+        } catch (e) {
+            console.error("Firebase initialization error. Did you replace the config?", e);
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Safely get all elements
+            const step1 = document.getElementById('step-1');
+            const step2 = document.getElementById('step-2');
+            const step3 = document.getElementById('step-3');
+            
+            const btnNext = document.getElementById('btn-next');
+            const btnBack = document.getElementById('btn-back');
+            const btnSend = document.getElementById('btn-send');
+            
+            const radioButtons = document.querySelectorAll('input[name="feeling"]');
+            const optionCards = document.querySelectorAll('.option-card');
+            const radioCustom = document.getElementById('radio-custom');
+            const customText = document.getElementById('custom-text');
+
+            // Authenticate anonymously so we can write to the database safely
+            if (auth) {
+                try {
+                    if (typeof __initial_auth_token !== 'undefined') {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (error) {
+                    console.error("Auth error:", error);
+                }
+            }
+
+            // --- Navigation Logic (wrapped in safety checks) ---
+            if (btnNext && step1 && step2) {
+                btnNext.addEventListener('click', () => {
+                    step1.classList.add('hidden-step');
+                    step2.classList.remove('hidden-step');
+                    step2.classList.add('fade-in');
+                });
+            }
+
+            if (btnBack && step1 && step2) {
+                btnBack.addEventListener('click', () => {
+                    step2.classList.add('hidden-step');
+                    step1.classList.remove('hidden-step');
+                    step1.classList.add('fade-in');
+                });
+            }
+
+            // --- Selection Logic ---
+            radioButtons.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    // Remove selected class from all cards
+                    optionCards.forEach(card => card.classList.remove('selected'));
+                    
+                    // Add selected class to the parent card of the checked radio
+                    e.target.closest('.option-card').classList.add('selected');
+
+                    // Handle Custom Textarea visibility
+                    if (e.target.value === 'custom' && customText) {
+                        customText.classList.remove('hidden-step');
+                        customText.focus();
+                    } else if (customText) {
+                        customText.classList.add('hidden-step');
+                    }
+
+                    // Enable the send button
+                    if (btnSend) {
+                        btnSend.disabled = false;
+                        btnSend.classList.remove('bg-slate-300', 'text-slate-500', 'cursor-not-allowed', 'bg-red-500', 'hover:bg-red-600');
+                        btnSend.classList.add('bg-slate-700', 'hover:bg-slate-800', 'text-white');
+                        btnSend.innerText = "Kirim Jawaban";
+                    }
+                });
+            });
+
+            if (customText && radioCustom) {
+                customText.addEventListener('click', () => {
+                    radioCustom.checked = true;
+                    radioCustom.dispatchEvent(new Event('change'));
+                });
+            }
+
+            // --- Send Logic (Save to Database) ---
+            if (btnSend) {
+                btnSend.addEventListener('click', async () => {
+                    if (!auth || !auth.currentUser) {
+                        const originalText = btnSend.innerText;
+                        btnSend.innerText = "Menghubungkan... tunggu sebentar";
+                        setTimeout(() => {
+                            if(btnSend) btnSend.innerText = originalText;
+                        }, 2500);
+                        return;
+                    }
+
+                    const checkedRadio = document.querySelector('input[name="feeling"]:checked');
+                    if (!checkedRadio) return;
+
+                    const selectedValue = checkedRadio.value;
+                    let customContent = "";
+
+                    if (selectedValue === 'custom' && customText) {
+                        customContent = customText.value.trim();
+                    }
+
+                    // Update UI to show loading state
+                    btnSend.innerText = "Mengirim...";
+                    btnSend.disabled = true;
+
+                    try {
+                        // Save to Firestore Database silently
+                        const responsesRef = collection(db, 'artifacts', appId, 'public', 'data', 'responses');
+                        
+                        await addDoc(responsesRef, {
+                            feeling: selectedValue,
+                            customText: customContent,
+                            timestamp: new Date().toISOString(),
+                            userId: auth.currentUser.uid
+                        });
+
+                        // Show success screen
+                        if (step2 && step3) {
+                            step2.classList.add('hidden-step');
+                            step3.classList.remove('hidden-step');
+                            step3.classList.add('fade-in');
+                        }
+                        
+                    } catch (error) {
+                        console.error("Error saving response:", error);
+                        btnSend.innerText = "Gagal mengirim. Coba lagi?";
+                        btnSend.disabled = false;
+                        btnSend.classList.remove('bg-slate-700', 'hover:bg-slate-800');
+                        btnSend.classList.add('bg-red-500', 'hover:bg-red-600', 'text-white');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
